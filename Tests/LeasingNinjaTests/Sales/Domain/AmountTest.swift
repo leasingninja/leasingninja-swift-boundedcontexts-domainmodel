@@ -3,12 +3,12 @@
 // Copyright (c) 2019 LeasingNinja. All rights reserved.
 //
 
-import XCTest
-@testable import LeasingNinja_Swift
+import Testing
+@testable import LeasingNinja
 
-class AmountTest: XCTestCase {
+struct AmountTest {
 
-    func test_GivenTwoEqualAmounts_whenEquals_thenAreEqual() {
+    @Test func givenTwoEqualAmounts_whenEquals_thenAreEqual() {
         // given
         let amount1 = Amount(amount: 100, currency: "EUR")
         let amount2 = Amount(amount: 100, currency: "EUR")
@@ -17,7 +17,7 @@ class AmountTest: XCTestCase {
         let areEqual: Bool = amount1 == amount2
 
         // then
-        XCTAssertTrue(areEqual)
+        #expect(areEqual)
     }
 
 }

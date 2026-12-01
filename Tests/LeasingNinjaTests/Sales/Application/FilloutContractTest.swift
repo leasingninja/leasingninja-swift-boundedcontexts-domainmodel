@@ -3,17 +3,17 @@
 // Copyright (c) 2019 LeasingNinja. All rights reserved.
 //
 
-import XCTest
-@testable import LeasingNinja_Swift
+import Testing
+@testable import LeasingNinja
 
-class FilloutContractTest: XCTestCase {
+struct FilloutContractTest {
 /*
     private var contractsMock: MockContracts
 
     //@InjectMocks
     private var filloutContractUnderTest: FilloutContract
 
-    func test_GivenEmptyContract_WhenFillout_ThenSave() {
+    @Test func givenEmptyContract_WhenFillout_ThenSave() {
     // Given
 
     // When

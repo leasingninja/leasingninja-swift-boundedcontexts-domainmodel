@@ -3,12 +3,12 @@
 // Copyright (c) 2019 LeasingNinja. All rights reserved.
 //
 
-import XCTest
-@testable import LeasingNinja_Swift
+import Testing
+@testable import LeasingNinja
 
-class ContractTest: XCTestCase {
+struct ContractTest {
 
-    func test_givenANewContract_whenSign_thenContractIsSigned() {
+    @Test func givenANewContract_whenSign_thenContractIsSigned() {
         // given
         let contract: Contract = Contract(ContractNumber(number: "4711"),
                 Customer(name: "John Buyer"), 
@@ -19,11 +19,11 @@ class ContractTest: XCTestCase {
         contract.sign(date: SignDate(year: 2018, month: 12, day: 24))
 
         // then
-        XCTAssertTrue(contract.isSigned)
+        #expect(contract.isSigned)
         // check that event ContractSigned is fired
     }
 
-    func test_given_whenRestore_thenContractContainsRestoredData() {
+    @Test func given_whenRestore_thenContractContainsRestoredData() {
         // given
 
         // when
@@ -35,12 +35,12 @@ class ContractTest: XCTestCase {
             SignDate(year: 2018, month: 04, day: 12))
 
         // then
-      //  XCTAssertEqual(contract.number, ContractNumber.of("4711"))
-        XCTAssertEqual(contract.lessee, Customer(name: "John Buyer"))
-        XCTAssertEqual(contract.car, Car(car: "Mercedes Benz C-Class"))
-        XCTAssertEqual(contract.price, Amount(amount: 20_000, currency: "EUR"))
-        XCTAssertTrue(contract.isSigned)
-        XCTAssertEqual(contract.signDate, SignDate(year: 2018, month: 04, day: 12))
+      //  #expect(contract.number == ContractNumber.of("4711"))
+        #expect(contract.lessee == Customer(name: "John Buyer"))
+        #expect(contract.car == Car(car: "Mercedes Benz C-Class"))
+        #expect(contract.price == Amount(amount: 20_000, currency: "EUR"))
+        #expect(contract.isSigned)
+        #expect(contract.signDate == SignDate(year: 2018, month: 04, day: 12))
         // check that event ContractSigned is fired
     }
 
